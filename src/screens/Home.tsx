@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Header from "@/components/Header";
-import { IconArrowDown, IconArrowRight, IconChevronsDown, IconKeypad, IconPackage, IconPhone, IconQr, IconTruck } from "@/components/Icons";
+import { IconArrowDown, IconArrowRight, IconChevronsDown, IconKeypad, IconPackage, IconQr, IconTruck } from "@/components/Icons";
 import { Lines } from "@/components/Lines";
 import { useKiosk } from "@/lib/store";
 
@@ -63,13 +63,6 @@ export default function Home() {
               <IconArrowDown size={56} color="#1E1430" stroke={2.6} />
             </span>
           </button>
-
-          <div className="flex items-center gap-7 rounded-[36px] bg-brand-mid px-10 py-8">
-            <IconPhone size={56} color="#A6CE39" stroke={2.2} className="flex-none" />
-            <p className="m-0 text-[30px] font-medium leading-[1.35]">
-              <b className="font-extrabold">{t("home.app.bold")}</b> {t("home.app.text")}
-            </p>
-          </div>
         </div>
 
         <div className="flex-1" />

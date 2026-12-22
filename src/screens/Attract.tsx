@@ -9,18 +9,15 @@ import { Lines } from "@/components/Lines";
 import {
   IconArrowDown,
   IconArrowRight,
-  IconCheck,
   IconCoffee,
   IconGift,
   IconHand,
   IconPackage,
-  IconPin,
   IconQr,
   IconPhone,
-  IconUnlock,
 } from "@/components/Icons";
 
-const SLIDE_COUNT = 3;
+const SLIDE_COUNT = 2;
 const SLIDE_MS = 6000;
 
 /** Finger / mouse movement (screen px) that counts as a swipe rather than a tap. */
@@ -101,14 +98,13 @@ export default function Attract() {
     >
       <div className="absolute left-0 top-0 h-[1556px] w-[1080px] overflow-hidden">
         <div
-          className="flex h-[1556px] w-[3240px]"
+          className="flex h-[1556px] w-[2160px]"
           style={{
             transform: `translateX(${-slide * 1080 + (dragX ?? 0)}px)`,
             transition: dragX === null ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
           }}
         >
           <SlideLocker />
-          <SlideApp />
           <SlideCoffee />
         </div>
       </div>
@@ -187,51 +183,6 @@ function SlideLocker() {
           ))}
         </div>
         <LockerMap highlight={["03"]} theme="dark" />
-      </div>
-    </section>
-  );
-}
-
-function SlideApp() {
-  const { t } = useKiosk();
-  return (
-    <section className="relative flex h-[1556px] w-[1080px] flex-none flex-col overflow-hidden bg-lime px-[72px] pb-[136px] pt-[168px] text-ink">
-      <div aria-hidden="true" className="absolute -right-[180px] bottom-10 size-[820px] rounded-full bg-[#B5D85A]" />
-      <span className="relative self-start rounded-full bg-ink px-7 py-3 text-[28px] font-bold text-lime">{t("attract.s2.tag")}</span>
-      <h2 className="relative mt-8 text-[112px] font-extrabold leading-[1.05] tracking-[-2.5px]">
-        <Lines text={t("attract.s2.title")} />
-      </h2>
-      <p className="relative mt-5 max-w-[880px] text-[40px] font-medium leading-[1.3] text-[#2B2440]">{t("attract.s2.sub")}</p>
-      <div className="relative mt-auto flex items-center gap-10">
-        <div className="flex flex-1 flex-col gap-8">
-          {(["attract.s2.f1", "attract.s2.f2", "attract.s2.f3"] as const).map((k) => (
-            <div key={k} className="flex items-center gap-5">
-              <span className="flex size-[60px] flex-none items-center justify-center rounded-full bg-ink">
-                <IconCheck size={32} color="#A6CE39" stroke={3} />
-              </span>
-              <span className="text-[34px] font-bold">{t(k)}</span>
-            </div>
-          ))}
-        </div>
-        <div aria-hidden="true" className="h-[720px] w-[400px] flex-none rounded-[64px] bg-ink p-[18px]">
-          <div className="flex h-full flex-col gap-6 rounded-[48px] bg-brand px-7 pb-8 pt-10">
-            <span className="self-center text-[30px] font-extrabold text-white">CU POST</span>
-            <div className="flex flex-col gap-1.5 rounded-[28px] bg-white p-7">
-              <span className="text-[22px] font-semibold text-muted">{t("attract.s2.phoneParcel")}</span>
-              <span className="text-[72px] font-extrabold leading-none text-brand">03 · S</span>
-              <span className="text-[22px] font-semibold text-muted">{t("common.branch").split(" · ")[0]}</span>
-            </div>
-            <span className="flex items-center gap-2 self-start rounded-full bg-brand-deep px-4 py-2 text-[22px] font-bold text-white">
-              <IconPin size={22} color="#A6CE39" stroke={2.6} />
-              {t("attract.s2.phoneNear")}
-            </span>
-            <div className="flex-1" />
-            <span className="flex h-[92px] items-center justify-center gap-3 rounded-full bg-lime text-[32px] font-extrabold text-ink">
-              <IconUnlock size={34} color="#1E1430" stroke={2.6} />
-              {t("attract.s2.phoneOpen")}
-            </span>
-          </div>
-        </div>
       </div>
     </section>
   );
