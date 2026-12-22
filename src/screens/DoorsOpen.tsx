@@ -1,7 +1,7 @@
 "use client";
 
 import Header from "@/components/Header";
-import { IconCheck, IconHelp, IconPin, IconUnlock } from "@/components/Icons";
+import { IconCheck, IconHelp, IconUnlock } from "@/components/Icons";
 import LockerMap from "@/components/LockerMap";
 import { DOOR_BY_ID } from "@/lib/locker";
 import { useKiosk } from "@/lib/store";
@@ -77,12 +77,6 @@ export default function DoorsOpen() {
             <div className="flex items-center gap-[18px]">
               <span className="size-11 flex-none rounded-[10px] border-2 border-[#8457B3] bg-brand-door" />
               <span className="text-[30px] font-semibold leading-[1.2]">{t("opened.legendOther")}</span>
-            </div>
-            <div className="flex items-center gap-[18px]">
-              <span className="flex size-11 flex-none items-center justify-center rounded-full bg-lime">
-                <IconPin size={26} color="#1E1430" stroke={2.6} />
-              </span>
-              <span className="text-[30px] font-semibold leading-[1.2]">{t("opened.legendHere")}</span>
             </div>
             <div className="h-0.5 bg-white/16" />
             <div className="flex flex-col gap-2.5 text-[28px] font-medium text-lav">

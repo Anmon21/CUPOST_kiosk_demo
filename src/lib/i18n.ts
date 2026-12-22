@@ -30,7 +30,6 @@ const mn = {
 
   // Locker map
   "map.screen": "Дэлгэц",
-  "map.here": "Та энд",
   "map.aria": "Шүүгээний зураглал. Таны хаалга: {doors}",
 
   // Attract
@@ -100,7 +99,6 @@ const mn = {
   "opened.mapTitle": "ШҮҮГЭЭНИЙ ЗУРАГ",
   "opened.legendYours": "Таны хаалга",
   "opened.legendOther": "Бусад хаалга",
-  "opened.legendHere": "Та энд байна",
   "opened.doneOne": "Илгээмжээ авлаа",
   "opened.doneMany": "Бүгдийг авлаа",
   "opened.problem": "Хаалга нээгдээгүй юу? Тусламж",
@@ -207,7 +205,6 @@ const en: Record<TKey, string> = {
   "common.branch": "CU [Branch] · Locker #[ID]",
 
   "map.screen": "Screen",
-  "map.here": "You’re here",
   "map.aria": "Locker map. Your doors: {doors}",
 
   "attract.aria": "Pick up a parcel — touch the screen",
@@ -273,7 +270,6 @@ const en: Record<TKey, string> = {
   "opened.mapTitle": "LOCKER MAP",
   "opened.legendYours": "Your door",
   "opened.legendOther": "Other doors",
-  "opened.legendHere": "You are here",
   "opened.doneOne": "I’ve got my parcel",
   "opened.doneMany": "I’ve got everything",
   "opened.problem": "Door didn’t open? Help",

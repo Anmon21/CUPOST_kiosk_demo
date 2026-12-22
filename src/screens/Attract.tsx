@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSecretTaps } from "@/hooks/useKioskHooks";
 import { useKiosk } from "@/lib/store";
 import LockerMap from "@/components/LockerMap";
@@ -23,29 +23,89 @@ import {
 const SLIDE_COUNT = 3;
 const SLIDE_MS = 6000;
 
-/** Idle ad loop. Any touch goes to code entry; a QR scan works without touching. */
+/** Finger / mouse movement (screen px) that counts as a swipe rather than a tap. */
+const SWIPE_PX = 60;
+
+/** Idle ad loop. Swipe left/right to change slides; a tap goes to code entry; a QR scan works without touching. */
 export default function Attract() {
   const { actions } = useKiosk();
   const [slide, setSlide] = useState(0);
+  const [dragX, setDragX] = useState<number | null>(null);
   const secretTap = useSecretTaps(() => actions.setDemoOpen(true));
+  const rootRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; startX: number; scale: number; moved: boolean } | null>(null);
+  const swiped = useRef(false);
 
+  const step = (dir: 1 | -1) => setSlide((s) => (s + dir + SLIDE_COUNT) % SLIDE_COUNT);
+
+  // Auto-advance; restarts after every slide change (including swipes) and pauses while dragging.
   useEffect(() => {
-    const id = setInterval(() => setSlide((s) => (s + 1) % SLIDE_COUNT), SLIDE_MS);
-    return () => clearInterval(id);
-  }, []);
+    if (dragX !== null) return;
+    const id = setTimeout(() => step(1), SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [slide, dragX]);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    swiped.current = false;
+    // The stage is CSS-scaled, so convert screen px to stage px.
+    const scale = (rootRef.current?.getBoundingClientRect().width ?? 1080) / 1080;
+    drag.current = { id: e.pointerId, startX: e.clientX, scale, moved: false };
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved) {
+      if (Math.abs(dx) < 12) return;
+      d.moved = true;
+      rootRef.current?.setPointerCapture(e.pointerId);
+    }
+    setDragX(dx / d.scale);
+  };
+
+  const onPointerEnd = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (!d.moved) return;
+    const dx = e.clientX - d.startX;
+    swiped.current = true; // swallow the click that follows a drag
+    setDragX(null);
+    if (e.type === "pointerup" && Math.abs(dx) >= SWIPE_PX) step(dx < 0 ? 1 : -1);
+  };
 
   return (
     <div
+      ref={rootRef}
       role="button"
       tabIndex={0}
-      onClick={() => actions.go("code")}
-      onKeyDown={(e) => e.key === " " && actions.go("code")}
+      onClick={() => {
+        if (swiped.current) {
+          swiped.current = false;
+          return;
+        }
+        actions.go("code");
+      }}
+      onKeyDown={(e) => {
+        if (e.key === " ") actions.go("code");
+        else if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "ArrowRight") step(1);
+      }}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      style={{ touchAction: "pan-y" }}
       className="relative h-[1920px] w-[1080px] overflow-hidden bg-brand text-ink outline-none"
     >
       <div className="absolute left-0 top-0 h-[1556px] w-[1080px] overflow-hidden">
         <div
           className="flex h-[1556px] w-[3240px]"
-          style={{ transform: `translateX(${-slide * 1080}px)`, transition: "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+          style={{
+            transform: `translateX(${-slide * 1080 + (dragX ?? 0)}px)`,
+            transition: dragX === null ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
+          }}
         >
           <SlideLocker />
           <SlideApp />
@@ -126,7 +186,7 @@ function SlideLocker() {
             </div>
           ))}
         </div>
-        <LockerMap highlight={["03"]} theme="dark" showHere={false} />
+        <LockerMap highlight={["03"]} theme="dark" />
       </div>
     </section>
   );

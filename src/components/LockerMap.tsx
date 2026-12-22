@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useKiosk } from "@/lib/store";
 import { LEFT_COLUMN, MAP_DOOR_HEIGHT, RIGHT_COLUMN, type ColumnCell } from "@/lib/locker";
-import { IconCheck, IconPin, IconUnlock } from "./Icons";
+import { IconCheck, IconUnlock } from "./Icons";
 
 interface Props {
   /** Doors to highlight in lime ("your door"). */
@@ -11,11 +11,10 @@ interface Props {
   /** Highlighted doors that are already closed again. */
   closed?: string[];
   theme?: "dark" | "light";
-  showHere?: boolean;
 }
 
 /** Front view of the stora locker — same picture as the CU POST mini app. 502×672 px. */
-export default function LockerMap({ highlight, closed = [], theme = "dark", showHere = true }: Props) {
+export default function LockerMap({ highlight, closed = [], theme = "dark" }: Props) {
   const { t } = useKiosk();
   const dark = theme === "dark";
   const frameBg = dark ? "#2A1145" : "#F1EAF8";
@@ -29,12 +28,6 @@ export default function LockerMap({ highlight, closed = [], theme = "dark", show
           className="flex h-[224px] flex-col items-center justify-center gap-2.5 rounded-lg"
           style={{ background: dark ? "#1A0930" : "#2A1145" }}
         >
-          {showHere && (
-            <span className="flex items-center gap-1.5 rounded-full bg-lime px-3.5 py-1.5 text-[20px] font-extrabold text-ink">
-              <IconPin size={20} color="#1E1430" stroke={2.6} />
-              {t("map.here")}
-            </span>
-          )}
           <div className="flex h-[60px] w-[104px] items-center justify-center rounded-lg border-[3px] border-[#B79AD8] bg-[#12061F] text-[16px] font-semibold text-tint-2">
             {t("map.screen")}
           </div>
