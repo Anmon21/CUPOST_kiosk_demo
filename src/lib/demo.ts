@@ -14,9 +14,9 @@ export interface Parcel {
 }
 
 export const DEMO = {
-  /** Opens two doors at once (03 · S and 11 · M) — shows the one-code-many-doors rule. */
+  /** Opens two doors at once (03 · S and 13 · M) — shows the one-code-many-doors rule. */
   codeTwoDoors: "123456",
-  /** Opens one large door (09 · L). */
+  /** Opens one large door (10 · L). */
   codeOneDoor: "777777",
   /** Parcel went back to the warehouse after 48 h. */
   codeExpired: "000000",
@@ -32,8 +32,8 @@ export const DEMO = {
 export function initialParcels(): Parcel[] {
   return [
     { id: "p1", code: DEMO.codeTwoDoors, doorId: "03", tracking: "UB2611234821", status: "stored" },
-    { id: "p2", code: DEMO.codeTwoDoors, doorId: "11", tracking: "UB2611237730", status: "stored" },
-    { id: "p3", code: DEMO.codeOneDoor, doorId: "09", tracking: "UB2611240196", status: "stored" },
+    { id: "p2", code: DEMO.codeTwoDoors, doorId: "13", tracking: "UB2611237730", status: "stored" },
+    { id: "p3", code: DEMO.codeOneDoor, doorId: "10", tracking: "UB2611240196", status: "stored" },
     { id: "p4", code: DEMO.codeExpired, doorId: null, tracking: "UB2610998842", status: "expired" },
     { id: "p5", code: DEMO.codeUsed, doorId: null, tracking: "UB2611001257", status: "collected" },
     // Other customers' parcels, so the locker isn't empty.

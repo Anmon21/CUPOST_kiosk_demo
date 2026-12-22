@@ -26,7 +26,7 @@ export default function LockerMap({ highlight, closed = [], theme = "dark", show
       return (
         <div
           key={`screen-${i}`}
-          className="flex h-[192px] flex-col items-center justify-center gap-2.5 rounded-lg"
+          className="flex h-[224px] flex-col items-center justify-center gap-2.5 rounded-lg"
           style={{ background: dark ? "#1A0930" : "#2A1145" }}
         >
           {showHere && (

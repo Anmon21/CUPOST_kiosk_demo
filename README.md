@@ -57,8 +57,8 @@ switch language and reset the demo.
 | Try this | What happens |
 | --- | --- |
 | Touch the ad screen | Goes to code entry |
-| Code **123456** | Opens **2 doors** (03 · S and 11 · M) with one code |
-| Code **777777** | Opens 1 large door (09 · L) |
+| Code **123456** | Opens **2 doors** (03 · S and 13 · M) with one code |
+| Code **777777** | Opens 1 large door (10 · L) |
 | Code **000000** | "Code expired" (48 h passed, parcel returned) |
 | Code **111111** | "Code already used" |
 | Any other code | Wrong code → after 3 tries the keypad locks for 30 s |
