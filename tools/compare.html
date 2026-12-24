@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CU POST kiosk — current vs new</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #14101c; color: #fff; font: 15px/1.4 system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #2c2440; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 700; }
+  button, select { font: inherit; color: #fff; background: #2c2440; border: 1px solid #43355a; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #a6ce39; color: #1e1430; border-color: #a6ce39; font-weight: 700; }
+  label { display: flex; gap: 6px; align-items: center; color: #cfc6dc; }
+  input[type=text] { font: inherit; color: #fff; background: #1e1830; border: 1px solid #43355a; border-radius: 8px; padding: 6px 10px; width: 260px; }
+  .spacer { flex: 1; }
+  main { flex: 1; min-height: 0; display: flex; gap: 24px; justify-content: center; align-items: flex-start; padding: 12px 16px; }
+  .pane { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+  .pane[hidden] { display: none; }
+  .pane h2 { margin: 0; font-size: 14px; font-weight: 600; color: #cfc6dc; }
+  .pane h2 b { color: #a6ce39; }
+  .frame { position: relative; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 0 1px #43355a; }
+  iframe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; transform-origin: 0 0; }
+  small { color: #8a7fa0; }
+  /* overlay mode: stack panes */
+  body[data-mode="overlay"] main { position: relative; }
+  body[data-mode="overlay"] .pane + .pane { position: absolute; }
+</style>
+</head>
+<body data-mode="side">
+<header>
+  <h1>Kiosk: current vs new</h1>
+  <label>Current <input id="a" type="text" placeholder="http://localhost:3000"></label>
+  <label>New <input id="b" type="text" placeholder="http://localhost:3001"></label>
+  <button id="go">Load</button>
+  <span class="spacer"></span>
+  <span role="group" aria-label="View">
+    <button data-view="both" aria-pressed="true">Both</button>
+    <button data-view="a" aria-pressed="false">Current only</button>
+    <button data-view="b" aria-pressed="false">New only</button>
+  </span>
+  <button id="reload">Reload both</button>
+  <small>Tip: use F2 inside a frame for the demo panel. Frames are independent — repeat the same steps in each.</small>
+</header>
+<main>
+  <section class="pane" id="paneA"><h2><b>Current</b> <span id="la"></span></h2><div class="frame" id="fa"><iframe id="ia" title="Current kiosk"></iframe></div></section>
+  <section class="pane" id="paneB"><h2><b>New</b> <span id="lb"></span></h2><div class="frame" id="fb"><iframe id="ib" title="New kiosk"></iframe></div></section>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const $ = (id) => document.getElementById(id);
+  $('a').value = q.get('a') || localStorage.getItem('cmpA') || 'http://localhost:3000';
+  $('b').value = q.get('b') || localStorage.getItem('cmpB') || 'http://localhost:3001';
+  let view = 'both';
+
+  const norm = (u) => u.replace(/\/$/, '') + '/?cursor=none';
+  function load() {
+    localStorage.setItem('cmpA', $('a').value); localStorage.setItem('cmpB', $('b').value);
+    $('ia').src = norm($('a').value); $('ib').src = norm($('b').value);
+    $('la').textContent = $('a').value; $('lb').textContent = $('b').value;
+  }
+  function fit() {
+    const panes = view === 'both' ? 2 : 1;
+    const availW = (innerWidth - 32 - (panes - 1) * 24) / panes;
+    const availH = innerHeight - $('paneA').getBoundingClientRect().top - 60;
+    const s = Math.min(availW / 1080, availH / 1920);
+    for (const k of ['a', 'b']) {
+      $('f' + k).style.width = 1080 * s + 'px'; $('f' + k).style.height = 1920 * s + 'px';
+      $('i' + k).style.transform = `scale(${s})`;
+    }
+  }
+  function setView(v) {
+    view = v;
+    $('paneA').hidden = v === 'b'; $('paneB').hidden = v === 'a';
+    document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    fit();
+  }
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  $('go').addEventListener('click', load);
+  $('reload').addEventListener('click', load);
+  addEventListener('resize', fit);
+  load(); fit();
+</script>
+</body>
+</html>

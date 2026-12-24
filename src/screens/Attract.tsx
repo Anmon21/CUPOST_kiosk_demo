@@ -116,9 +116,9 @@ export default function Attract() {
           e.stopPropagation();
           secretTap();
         }}
-        className="absolute left-12 top-12 flex h-[84px] items-center rounded-full bg-white px-7 shadow-[0_8px_24px_rgba(30,20,48,0.18)]"
+        className="absolute left-12 top-12 flex h-22 items-center rounded-full bg-white px-7"
       >
-        <Image src="/cupost-logo.png" alt="CU POST" width={197} height={48} priority className="h-12 w-auto" />
+        <Image src="/cupost-logo.png" alt="CU POST" width={197} height={48} priority className="h-12 w-auto" style={{ width: "auto" }} />
       </button>
 
       <BottomPanel slide={slide} />
@@ -129,7 +129,7 @@ export default function Attract() {
 function BottomPanel({ slide }: { slide: number }) {
   const { t } = useKiosk();
   return (
-    <div className="absolute bottom-0 left-0 flex h-[420px] w-[1080px] flex-col rounded-t-[56px] bg-white px-16 pb-11 pt-9">
+    <div className="absolute bottom-0 left-0 flex h-[420px] w-[1080px] flex-col rounded-t-card bg-white px-16 pb-11 pt-9">
       <div className="flex justify-center gap-3" aria-hidden="true">
         {Array.from({ length: SLIDE_COUNT }, (_, k) => (
           <span
@@ -144,17 +144,17 @@ function BottomPanel({ slide }: { slide: number }) {
           <IconHand size={76} color="#1E1430" />
         </span>
         <div className="flex flex-1 flex-col gap-1.5">
-          <span className="text-[34px] font-semibold text-muted">{t("attract.eyebrow")}</span>
-          <span className="text-[58px] font-extrabold leading-[1.05] tracking-[-1px] text-ink whitespace-nowrap">{t("attract.touch")}</span>
+          <span className="text-lead font-semibold text-muted">{t("attract.eyebrow")}</span>
+          <span className="whitespace-nowrap text-[58px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">{t("attract.touch")}</span>
         </div>
         <span className="flex size-28 flex-none items-center justify-center rounded-full bg-brand">
           <IconArrowRight size={56} color="#FFFFFF" stroke={2.6} />
         </span>
       </div>
-      <div className="mt-8 h-0.5 bg-tint" />
+      <div className="mt-8 h-0.5 bg-line" />
       <div className="mt-6 flex items-center justify-center gap-3.5">
         <IconQr size={36} color="#62318F" stroke={2.2} />
-        <span className="text-[28px] font-semibold text-muted">{t("attract.qr")}</span>
+        <span className="text-label font-semibold text-muted">{t("attract.qr")}</span>
         <IconArrowDown size={32} color="#62318F" stroke={2.6} className="animate-nudge" />
       </div>
     </div>
@@ -165,9 +165,8 @@ function SlideLocker() {
   const { t } = useKiosk();
   return (
     <section className="relative flex h-[1556px] w-[1080px] flex-none flex-col overflow-hidden bg-brand px-[72px] pb-[136px] pt-[168px] text-white">
-      <div aria-hidden="true" className="absolute -right-[220px] bottom-[60px] size-[860px] rounded-full bg-[#6E3A9E]" />
-      <span className="relative self-start rounded-full bg-lime px-7 py-3 text-[28px] font-bold text-ink">{t("attract.s1.tag")}</span>
-      <h2 className="relative mt-8 text-[112px] font-extrabold leading-[1.05] tracking-[-2.5px]">
+      <span className="relative self-start rounded-full bg-lime px-7 py-3 text-label font-bold text-ink">{t("attract.s1.tag")}</span>
+      <h2 className="relative mt-8 text-display font-extrabold">
         <Lines text={t("attract.s1.title")} />
       </h2>
       <p className="relative mt-5 max-w-[860px] text-[40px] font-medium leading-[1.3] text-tint-2">{t("attract.s1.sub")}</p>
@@ -192,12 +191,11 @@ function SlideCoffee() {
   const { t } = useKiosk();
   return (
     <section className="relative flex h-[1556px] w-[1080px] flex-none flex-col overflow-hidden bg-cream px-[72px] pb-[136px] pt-[168px] text-ink">
-      <div aria-hidden="true" className="absolute -right-[200px] bottom-5 size-[840px] rounded-full bg-[#F8E7CF]" />
-      <span className="relative flex items-center gap-2.5 self-start rounded-full bg-brand px-7 py-3 text-[28px] font-bold text-white">
+      <span className="relative flex items-center gap-2.5 self-start rounded-full bg-brand px-7 py-3 text-label font-bold text-white">
         <IconGift size={30} color="#A6CE39" stroke={2.4} />
         {t("attract.s3.tag")}
       </span>
-      <h2 className="relative mt-8 text-[112px] font-extrabold leading-[1.05] tracking-[-2.5px]">
+      <h2 className="relative mt-8 text-display font-extrabold">
         {t("attract.s3.title1")}
         <br />
         <span className="text-brand">{t("attract.s3.title2")}</span>
@@ -220,7 +218,7 @@ function SlideCoffee() {
           </div>
         ))}
         <div className="flex flex-none flex-col items-center gap-3.5">
-          <span className="flex size-[140px] items-center justify-center rounded-full bg-lime shadow-[0_0_0_10px_#E7F2C6]">
+          <span className="flex size-[140px] items-center justify-center rounded-full bg-lime">
             <IconCoffee size={72} color="#1E1430" />
           </span>
           <span className="text-[28px] font-extrabold text-brand">{t("attract.s3.reward")}</span>
@@ -229,7 +227,7 @@ function SlideCoffee() {
 
       <div className="relative mt-auto flex items-end gap-10">
         <div className="flex flex-1 flex-col gap-6 pb-2">
-          <div className="flex items-center gap-5 rounded-[32px] bg-white px-8 py-7 shadow-[0_8px_0_#F1E2CC]">
+          <div className="flex items-center gap-5 rounded-card border-2 border-[#EBD9C0] bg-white px-8 py-7">
             <IconPhone size={48} color="#62318F" stroke={2.2} className="flex-none" />
             <span className="text-[30px] font-semibold leading-[1.3]">{t("attract.s3.progress")}</span>
           </div>

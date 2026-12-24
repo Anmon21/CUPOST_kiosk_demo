@@ -11,7 +11,7 @@ export function BackButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="press flex h-[88px] items-center gap-2.5 self-start rounded-full border-2 border-tint-2 bg-white pl-6 pr-9 text-[32px] font-bold text-ink"
+      className="press flex h-22 items-center gap-2 self-start rounded-full border-2 border-line-strong bg-card pl-5 pr-8 text-body font-bold text-ink"
     >
       <IconChevronLeft size={40} color="#1E1430" stroke={2.6} />
       {t("common.back")}
@@ -86,11 +86,11 @@ export function ToastHost() {
   }[toast.tone];
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-[196px] z-40 flex justify-center px-16">
+    <div className="pointer-events-none absolute inset-x-0 top-[160px] z-40 flex justify-center px-16">
       <div
         key={toast.id}
         role="status"
-        className="animate-rise flex max-w-[952px] items-center gap-4 rounded-[32px] px-9 py-6 text-[30px] font-semibold leading-snug shadow-[0_16px_40px_rgba(30,20,48,0.35)]"
+        className="animate-rise flex max-w-[952px] items-center gap-4 rounded-card px-9 py-6 text-label font-semibold"
         style={{ background: tone.bg, color: tone.fg }}
       >
         <span className="flex-none">{tone.icon}</span>

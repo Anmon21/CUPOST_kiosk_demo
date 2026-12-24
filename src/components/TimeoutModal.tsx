@@ -2,6 +2,7 @@
 
 import { useCountdown } from "@/hooks/useKioskHooks";
 import { useKiosk } from "@/lib/store";
+import Button from "./Button";
 import { CountdownRing } from "./Ui";
 
 const SECONDS = 10;
@@ -14,34 +15,29 @@ export default function TimeoutModal() {
   if (!state.timeoutOpen) return null;
 
   return (
-    <div className="animate-fade-in absolute inset-0 z-30 flex items-center justify-center bg-[rgba(30,20,48,0.74)]">
+    <div className="animate-fade-in absolute inset-0 z-30 flex items-center justify-center bg-[rgba(23,16,34,0.8)]">
       <section
         role="alertdialog"
+        aria-modal="true"
         aria-labelledby="timeout-title"
         aria-describedby="timeout-desc"
-        className="animate-pop flex w-[880px] flex-col items-center rounded-[56px] bg-white px-16 pb-16 pt-[72px] text-ink"
+        className="animate-pop flex w-[880px] flex-col items-center rounded-card bg-card px-14 pb-14 pt-16 text-ink"
       >
-        <CountdownRing seconds={left} total={SECONDS} size={220} stroke={16} track="#F1EAF8" fontSize={104} />
-        <h2 id="timeout-title" className="m-0 mt-12 text-center text-[64px] font-extrabold leading-[1.1]">
+        <CountdownRing seconds={left} total={SECONDS} size={200} stroke={14} track="#EDE5F6" fontSize={96} />
+        <h2 id="timeout-title" className="m-0 mt-10 text-center text-heading font-bold">
           {t("timeout.title")}
         </h2>
-        <p id="timeout-desc" className="m-0 mt-5 text-center text-[32px] font-medium leading-[1.4] text-muted">
+        <p id="timeout-desc" className="m-0 mt-4 text-center text-body font-medium text-muted">
           {t("timeout.desc", { s: left })}
         </p>
-        <button
-          type="button"
-          onClick={() => actions.setTimeoutOpen(false)}
-          className="press mt-14 flex h-[150px] w-full items-center justify-center rounded-[44px] bg-lime text-[48px] font-extrabold text-ink shadow-[0_10px_0_#7FA024]"
-        >
-          {t("common.continue")}
-        </button>
-        <button
-          type="button"
-          onClick={actions.reset}
-          className="press mt-6 flex h-[130px] w-full items-center justify-center rounded-[44px] border-[3px] border-tint-2 bg-white text-[40px] font-bold text-brand"
-        >
-          {t("timeout.backStart")}
-        </button>
+        <div className="mt-12 flex w-full flex-col gap-5">
+          <Button autoFocus onClick={() => actions.setTimeoutOpen(false)}>
+            {t("common.continue")}
+          </Button>
+          <Button variant="outline" onClick={actions.reset}>
+            {t("timeout.backStart")}
+          </Button>
+        </div>
       </section>
     </div>
   );

@@ -22,7 +22,7 @@
   --color-muted: #625a70;
   --color-tint: #f1eaf8;
   --color-tint-2: #e4d7f1;
-  --color-line: #ede6f5;
+  --color-line: #e4dfeb;
   --color-surface: #f6f3fa;
   --color-key: #efe9f6;
   --color-lav: #cdbbe3;
@@ -32,6 +32,39 @@
   --color-staff-line: #43355a;
   --color-staff-border: #5a4a72;
   --color-staff-muted: #cfc6dc;
+
+  /* Redesign: calm light canvas, borders instead of shadows, three radii */
+  --color-canvas: #f4f2f7;
+  --color-card: #ffffff;
+  --color-line-strong: #cbc3d8;
+  --color-field: #8b809f;
+  --color-brand-tint: #ede5f6;
+  --color-staff-ink: #171022;
+
+  --radius-key: 20px;
+  --radius-card: 32px;
+
+  /* Type scale (px at the native 1080×1920 stage) */
+  --text-display: 112px;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: 80px;
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: 52px;
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.01em;
+  --text-lead: 36px;
+  --text-lead--line-height: 1.3;
+  --text-body: 32px;
+  --text-body--line-height: 1.35;
+  --text-label: 28px;
+  --text-label--line-height: 1.3;
+  --text-caption: 26px;
+  --text-caption--line-height: 1.35;
+  --text-numeral: 136px;
+  --text-numeral--line-height: 0.85;
+  --text-numeral--letter-spacing: -0.04em;
 
   --color-danger: #c62828;
   --color-danger-ink: #b71c1c;
@@ -113,10 +146,28 @@ button:disabled {
 
 /* Pressed feedback for every kiosk button */
 .press {
-  transition: transform 90ms ease, box-shadow 90ms ease, background-color 150ms ease;
+  transition: transform 90ms ease, background-color 150ms ease, filter 150ms ease;
 }
 .press:active:not(:disabled) {
-  transform: translateY(4px) scale(0.985);
+  transform: scale(0.98);
+  filter: brightness(0.94);
+}
+
+/* Visible keyboard focus (USB scanners/keyboards, accessibility). Light screens use brand, dark screens lime. */
+:focus-visible {
+  outline: 6px solid var(--color-brand);
+  outline-offset: 4px;
+}
+[data-theme="dark"] :focus-visible,
+[data-theme="brand"] :focus-visible {
+  outline-color: var(--color-lime);
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Hide the mouse pointer on the real touchscreen (toggle in the demo panel) */
